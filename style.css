@@ -1,0 +1,687 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 8%;
+    background: rgba(90, 26, 26, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    padding: 0.6rem 8%;
+    background: rgba(90, 26, 26, 1);
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.school-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.school-logo:hover {
+    transform: scale(1.05);
+}
+
+.school-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    position: relative;
+    letter-spacing: 0.5px;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.nav-links a:hover::after {
+    width: 70%;
+}
+
+.btn {
+    background: white;
+    color: #5a1a1a;
+    padding: 0.6rem 1.8rem;
+    border: none;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+    background: #f8f8f8;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    transition: 0.3s;
+}
+
+/* HOME SECTION */
+.home {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    position: relative;
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow: hidden;
+    padding: 0 10%;
+}
+
+.home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(90, 26, 26, 0.88) 0%, 
+        rgba(125, 46, 62, 0.85) 30%, 
+        rgba(107, 38, 54, 0.88) 60%, 
+        rgba(90, 26, 26, 0.92) 100%
+    );
+    z-index: 1;
+}
+
+.home h1,
+.home p,
+.home-buttons,
+.user-cards {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.home h1 {
+    font-size: 3.8rem;
+    margin-bottom: 1rem;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.7);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    max-width: 700px;
+}
+
+.typing-text {
+    display: inline-block;
+    border-right: 3px solid white;
+    padding-right: 5px;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { border-color: white; }
+    51%, 100% { border-color: transparent; }
+}
+
+.home p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 3rem;
+    max-width: 650px;
+    line-height: 1.6;
+}
+
+.user-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    width: 100%;
+    max-width: 900px;
+}
+
+.user-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.user-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.user-card:hover::before {
+    left: 100%;
+}
+
+.user-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.user-card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.user-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.user-card p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.home-buttons {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.home-btn {
+    position: relative;
+    z-index: 2;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: #ff6b35;
+    color: white;
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+}
+
+.btn-primary:hover {
+    background: #ff5722;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 107, 53, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* TEACHER SECTION */
+.teacher {
+    padding: 6rem 5%;
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    position: relative;
+}
+
+.teacher::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    z-index: 1;
+}
+
+.teacher h2,
+.teacher p,
+.teacher-departments {
+    position: relative;
+    z-index: 2;
+}
+
+.teacher h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #5a1a1a;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.teacher > p {
+    font-size: 1.15rem;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    color: #444;
+    opacity: 0.9;
+}
+
+/* Grid Layout */
+.teacher-departments {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 2.2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeUp 1s ease;
+}
+
+/* Department Card */
+.department-card {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 18px;
+    padding: 2.2rem 1.8rem;
+    border: 3px solid rgba(90, 26, 26, 0.15);
+    box-shadow: 0 15px 40px rgba(90, 26, 26, 0.15);
+    transition: all 0.35s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shine hover effect */
+.department-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transition: 0.6s;
+}
+
+.department-card:hover::after {
+    left: 120%;
+}
+
+.department-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 20px 55px rgba(90, 26, 26, 0.3);
+    border-color: #5a1a1a;
+}
+
+/* Icon */
+.department-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Title */
+.department-card h3 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #5a1a1a;
+    margin-bottom: 0.5rem;
+}
+
+/* Full course name */
+.department-card .dept-full-name {
+    font-size: 1rem;
+    color: #666;
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+/* Faculty Count */
+.teacher-count {
+    display: inline-block;
+    background: linear-gradient(135deg, #5a1a1a, #7d2e3e);
+    color: white;
+    padding: 0.55rem 1.4rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 10px rgba(90, 26, 26, 0.3);
+}
+
+/* View Button */
+.view-teachers-btn {
+    display: inline-block;
+    margin-top: 1.3rem;
+    padding: 0.9rem 2.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    background: #5a1a1a;
+    color: white;
+    border: 2px solid #5a1a1a;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.view-teachers-btn:hover {
+    background: transparent;
+    color: #5a1a1a;
+    transform: scale(1.07);
+    box-shadow: 0 8px 18px rgba(90, 26, 26, 0.25);
+}
+/* ABOUT SECTION */
+.about {
+    padding: 5rem 5%;
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    position: relative;
+}
+
+.about::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(90, 26, 26, 0.92) 0%, 
+        rgba(125, 46, 62, 0.88) 50%, 
+        rgba(107, 38, 54, 0.92) 100%
+    );
+    z-index: 1;
+}
+
+.about h2,
+.about p {
+    position: relative;
+    z-index: 2;
+}
+
+.about h2 {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.about p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem 3%;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        left: -100%;
+        flex-direction: column;
+        background: rgba(90, 26, 26, 0.98);
+        backdrop-filter: blur(10px);
+        width: 100%;
+        padding: 2rem 0;
+        transition: left 0.3s ease;
+        gap: 0.5rem;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-links.active {
+        left: 0;
+    }
+
+    .btn {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    .school-name {
+        font-size: 1.2rem;
+    }
+
+    .home {
+        padding: 0 5%;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .home h1 {
+        font-size: 2.5rem;
+    }
+
+    .home p {
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+    }
+
+    .user-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 100%;
+    }
+
+    .user-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .user-card-icon {
+        font-size: 2.5rem;
+    }
+
+    .user-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .home-buttons {
+        gap: 1rem;
+    }
+
+    .home-btn {
+        padding: 0.8rem 1.8rem;
+        font-size: 1rem;
+    }
+
+    .teacher h2,
+    .about h2 {
+        font-size: 2rem;
+    }
+
+    .teacher p,
+    .about p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .school-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .school-name {
+        font-size: 1rem;
+    }
+
+    .home {
+        padding: 0 5%;
+    }
+
+    .home h1 {
+        font-size: 2rem;
+        padding: 0;
+    }
+
+    .home p {
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 2rem;
+    }
+
+    .user-cards {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .user-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .user-card-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .user-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .user-card p {
+        font-size: 0.85rem;
+    }
+
+    .home-buttons {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        margin-top: 1.5rem;
+    }
+
+    .home-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+        text-align: center;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .teacher,
+    .about {
+        padding: 3rem 5%;
+    }
+}
